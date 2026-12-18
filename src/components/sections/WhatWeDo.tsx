@@ -28,17 +28,19 @@ export default function WhatWeDo() {
           <h2 className="font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl">
             What <span className="italic">we do</span>
           </h2>
-          <p className="mt-4 max-w-xl font-serif text-lg italic text-zinc-600 sm:mt-6 sm:text-xl">Elevate your brand and make your mark in history.</p>
+          <p className="mt-4 max-w-xl font-serif text-lg italic text-zinc-600 sm:mt-6 sm:text-xl">
+            Elevate your brand and make your mark in history.
+          </p>
         </Reveal>
 
         <div className="mt-10 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
-          {pills.map((p, i) => (
-            <Reveal key={p.slug} variant="scale" delay={i * 0.06}>
+          {pills.map((pill, index) => (
+            <Reveal key={pill.slug} variant="scale" delay={index * 0.06}>
               <Link
-                href={`/services/${p.slug}`}
+                href={`/services/${pill.slug}`}
                 className="flex min-h-12 items-center justify-between rounded-full border border-zinc-300 px-5 py-3 text-sm text-zinc-900 transition hover:border-pink-brand hover:text-pink-brand sm:px-7 sm:py-4"
               >
-                {p.label}
+                {pill.label}
                 <span aria-hidden="true">→</span>
               </Link>
             </Reveal>

@@ -5,12 +5,15 @@ import Footer from "./sections/Footer";
 import Reveal from "./motion/Reveal";
 import type { Service } from "@/lib/services";
 import { services } from "@/lib/services";
+import { caseStudies } from "@/lib/caseStudies";
+import CaseStudy from "./sections/CaseStudy";
 
 type Detail = Pick<Service, "title" | "intro" | "description" | "deliverables" | "process">;
 
 // Shared layout for /services/[slug] pages.
 export default function ServiceDetail({ data, basePath }: { data: Detail; basePath: string }) {
   const others = services.filter((s) => `/services/${s.slug}` !== basePath).slice(0, 3);
+  const studies = caseStudies[basePath.split("/").pop() ?? ""] ?? [];
 
   return (
     <>
@@ -46,6 +49,8 @@ export default function ServiceDetail({ data, basePath }: { data: Detail; basePa
             </Reveal>
           </div>
         </section>
+
+        {studies.length > 0 && <CaseStudy studies={studies} />}
 
         <section className="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 md:py-20">
           <Reveal>

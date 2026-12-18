@@ -10,7 +10,7 @@ Next.js (App Router), React 19, TypeScript, Tailwind CSS 4, Motion and react-ico
 
 ## Routes
 
-- `/` — home page, sections in the reference order: Header, Hero, About Us, Our Clients, Our Services, Our Work, Top Dermatology reels, Sprig & Sky case study, What we do, Awards & Press, Our Clients (wordmarks), Footer.
+- `/` — home page, sections in the reference order: Header, Hero, About Us, Our Clients, Our Services, Benefits of choosing Digital World by T, Our Work, Top Dermatology reels, Sprig & Sky case study, What we do, Awards & Press, Our Clients (wordmarks), Footer.
 - `/services/[slug]` — one page per service: `brand-identity`, `brand-activation`, `website-development`, `brand-strategy`, `video-production`, `integrated-marketing`, `sustainable-sourcing`. Any other slug returns 404.
 
 Service content lives in `src/lib/services.ts`.
@@ -38,7 +38,7 @@ To add or replace an image, convert it to WebP and drop it in the matching folde
 - Dermatology reels: the three Instagram links are in `src/components/sections/Dermatology.tsx`. Add thumbnails when you have them.
 - Awards titles marked "Add title of article here": `src/components/sections/Awards.tsx`.
 - Service descriptions and process steps: `src/lib/services.ts`.
-- The "Image Clinic" client has no logo file yet, so it shows as the text "IMAGE".
+- The Image Clinic logo is in `public/images/clients/image-clinic.webp`.
 
 ## Colour palette
 

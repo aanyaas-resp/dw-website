@@ -4,50 +4,88 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import Reveal from "../motion/Reveal";
 
-// Logo grid in the reference order. Background-free WebP cut-outs live in /public/images/clients.
-const logos = [
-  { name: "Vione", src: "/images/clients/vione.webp" },
+type ClientLogo = { name: string; src: string };
+
+const logos: ClientLogo[] = [
+  { name: "VIONE", src: "/images/clients/vione.webp" },
   { name: "Cetaphil", src: "/images/clients/cetaphil.webp" },
   { name: "Potenza", src: "/images/clients/pontenza.webp" },
-  { name: "Imperial Park", src: "/images/clients/imperial-park.webp" },
-  { name: "Image Clinic", text: "IMAGE" },
+  
+  { name: "Image Clinic", src: "/images/clients/image-clinic.webp" },
   { name: "Virabyani", src: "/images/clients/virabhyani.webp" },
   { name: "House of Aesthetics", src: "/images/clients/house-of-aesthetics.webp" },
   { name: "Odot", src: "/images/clients/odot.webp" },
   { name: "Zariin", src: "/images/clients/zarin.webp" },
   { name: "Mini", src: "/images/clients/mini.webp" },
+   { name: "Orriva", src: "/images/clients/orriva.webp" },
   { name: "Ganga", src: "/images/clients/ganga.webp" },
-  { name: "Orriva", src: "/images/clients/orriva.webp" },
+  { name: "Imperial Park", src: "/images/clients/imperial-park.webp" },
+ 
 ];
 
-export default function Clients() {
+// Desktop row layout: 6, then 4, then 3
+const ROWS = [6, 4, 3];
+const rows: ClientLogo[][] = [];
+let cursor = 0;
+for (const n of ROWS) {
+  rows.push(logos.slice(cursor, cursor + n));
+  cursor += n;
+}
+
+function LogoCell({ logo, index, className }: { logo: ClientLogo; index: number; className: string }) {
   return (
-    <section id="clients" className="bg-white py-16 md:py-24">
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ delay: (index % 6) * 0.06, duration: 0.5 }}
+      className={`flex items-center justify-center p-4 lg:p-6 ${className}`}
+    >
+      <div
+        className="
+          relative h-20 w-full grayscale transition-[filter,transform] duration-500 ease-out hover:scale-105 hover:grayscale-0 lg:h-24
+        "
+      >
+        <Image
+          src={logo.src}
+          alt={`${logo.name} logo`}
+          fill
+          sizes="(min-width: 1024px) 400px, (min-width: 640px) 500px, 600px"
+          quality={100}
+          className="object-contain"
+        />
+      </div>
+    </motion.div>
+  );
+}
+
+export default function Clients() {
+  let counter = 0;
+
+  return (
+    <section id="clients" className="relative overflow-hidden bg-[#f4f4f4] py-20 md:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
-          <h2 className="font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl">
-            Our <span className="font-bold italic">Clients</span>
+          <h2 className="text-center font-serif text-4xl uppercase tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
+            Our <span className="italic">Clients</span>
           </h2>
         </Reveal>
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:mt-12 sm:gap-x-8 sm:gap-y-10 md:grid-cols-4 md:gap-x-10 md:gap-y-12">
+
+        {/* Mobile / tablet: simple centered wrap */}
+        <div className="mx-auto mt-14 flex flex-wrap justify-center lg:hidden">
           {logos.map((l, i) => (
-            <motion.div
-              key={l.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ delay: (i % 4) * 0.08 }}
-              className="flex h-24 items-center justify-center sm:h-28"
-              title={l.name}
-            >
-              {"src" in l && l.src ? (
-                <motion.div whileHover={{ scale: 1.06 }} className="relative h-full w-full">
-                  <Image src={l.src} alt={l.name} fill sizes="(min-width: 768px) 25vw, 50vw" quality={100} className="object-contain" />
-                </motion.div>
-              ) : (
-                <span className="font-serif text-2xl tracking-[0.3em] text-zinc-800">{l.text}</span>
-              )}
-            </motion.div>
+            <LogoCell key={l.name} logo={l} index={i} className="w-1/2 sm:w-1/3" />
+          ))}
+        </div>
+
+        {/* Desktop: 6 / 4 / 3 rows, same cell width so columns line up */}
+        <div className="mx-auto mt-20 hidden flex-col lg:flex">
+          {rows.map((row, r) => (
+            <div key={r} className="flex justify-center">
+              {row.map((l) => (
+                <LogoCell key={l.name} logo={l} index={counter++} className="w-1/6" />
+              ))}
+            </div>
           ))}
         </div>
       </div>

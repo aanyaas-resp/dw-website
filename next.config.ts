@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     qualities: [100, 90, 75],
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [
+      { protocol: "https", hostname: "oradina.com", pathname: "/cdn/shop/files/**" },
+      { protocol: "https", hostname: "portergulch.com", pathname: "/cdn/shop/files/**" },
+    ],
   },
   turbopack: {
     rules: {
