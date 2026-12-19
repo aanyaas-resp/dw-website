@@ -1,53 +1,13 @@
-import Image from "next/image";
-import Link from "next/link";
-import { services } from "@/lib/services";
-import Reveal from "../motion/Reveal";
+"use client";
 
-const pills = [
-  { label: "Brand Identity", slug: "brand-identity" },
-  { label: "Brand Activation", slug: "brand-activation" },
-  { label: "Website Development", slug: "website-development" },
-  { label: "Brand strategy", slug: "brand-strategy" },
-  { label: "Video Production", slug: "video-production" },
-  { label: "Integrated Marketing", slug: "integrated-marketing" },
-];
+import Reveal from "../motion/Reveal";
+import { motion } from "motion/react";
+import { useContactModal } from "../ContactModal";
 
 export default function WhatWeDo() {
-  return (
-    <section className="relative overflow-hidden bg-white py-16 md:py-24">
-      <Image
-        src="/images/brand/what-we-do-circles.webp"
-        alt=""
-        width={200}
-        height={200}
-        quality={90}
-        className="pointer-events-none absolute right-4 top-4 h-32 w-32 object-contain opacity-50 sm:right-10 sm:top-10 sm:h-48 sm:w-48 sm:opacity-70"
-      />
-      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8">
-        <Reveal>
-          <h2 className="font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl">
-            What <span className="italic">we do</span>
-          </h2>
-          <p className="mt-4 max-w-xl font-serif text-lg italic text-zinc-600 sm:mt-6 sm:text-xl">
-            Elevate your brand and make your mark in history.
-          </p>
-        </Reveal>
-
-        <div className="mt-10 grid gap-3 sm:mt-16 sm:grid-cols-2 sm:gap-5 md:grid-cols-3">
-          {pills.map((pill, index) => (
-            <Reveal key={pill.slug} variant="scale" delay={index * 0.06}>
-              <Link
-                href={`/services/${pill.slug}`}
-                className="flex min-h-12 items-center justify-between rounded-full border border-zinc-300 px-5 py-3 text-sm text-zinc-900 transition hover:border-pink-brand hover:text-pink-brand sm:px-7 sm:py-4"
-              >
-                {pill.label}
-                <span aria-hidden="true">→</span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-        <p className="sr-only">{services.length} services available</p>
-      </div>
-    </section>
-  );
+  const { open } = useContactModal();
+  return <>
+    <section className="bg-[#fafaf7] px-6 py-12 sm:px-10"><Reveal><div className="mx-auto max-w-[1120px] space-y-7 text-sm leading-relaxed text-zinc-600"><div><h2 className="font-semibold text-zinc-800">Why Digital World by T?</h2><p className="mt-2">Digital World by T is more than a service provider. We&apos;re a team of strategists, designers, and technology enthusiasts dedicated to creating impactful campaigns that drive meaningful growth. By combining creative insights with cutting-edge tools, we address real-world challenges and help your brand stand out.</p></div><div><h3 className="font-semibold text-zinc-800">Our Services</h3><p className="mt-2">From <b>branding and website development</b> to social media management, paid advertising, and search engine optimization, our team brings strategy and creativity together to help your business grow online. We build thoughtful digital experiences, connect brands with their audiences, and make every campaign work toward a clear goal.</p></div><div><h3 className="font-semibold text-zinc-800">What Makes Us Different?</h3><p className="mt-2">We bring proven experience, data-led decisions, clear communication, and a client-first approach to every partnership. Our team keeps pace with new technology and changing audience behavior, so your brand can continue to grow with confidence.</p></div><div><h3 className="font-semibold text-zinc-800">Why Digital Marketing Matters</h3><p className="mt-2">In today&apos;s digital-first world, businesses can&apos;t afford to ignore their online presence. From building brand visibility and reaching the right audience to earning trust, digital marketing is an essential part of sustainable growth.</p></div></div></Reveal></section>
+    <section className="flex min-h-36 items-center justify-center bg-pink-brand px-6 py-12"><motion.button onClick={open} whileHover={{ y: -3, scale: 1.04 }} whileTap={{ scale: 0.96 }} transition={{ type: "spring", stiffness: 320, damping: 18 }} className="border border-zinc-900 px-6 py-2 text-xs font-semibold text-zinc-900 transition hover:bg-zinc-900 hover:text-white">Get in Touch</motion.button></section>
+  </>;
 }

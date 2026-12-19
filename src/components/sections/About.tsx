@@ -3,32 +3,29 @@ import Reveal from "../motion/Reveal";
 
 export default function About() {
   return (
-    <section id="about" className="relative overflow-hidden bg-ink py-16 text-white md:py-20">
-      <div aria-hidden="true" className="pointer-events-none absolute left-0 -top-8 z-0 h-48 w-24 overflow-hidden rounded-r-full sm:-top-12 sm:h-64 sm:w-32">
-        <Image
-          src="/images/about/earth-outline.webp"
-          alt=""
-          width={768}
-          height={768}
-          quality={90}
-          className="absolute right-0 top-0 h-full w-auto max-w-none object-contain brightness-0 invert opacity-20"
-        />
-      </div>
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 z-0 h-48 w-24 overflow-hidden rounded-l-full sm:h-64 sm:w-32">
-        <Image
-          src="/images/about/earth-outline.webp"
-          alt=""
-          width={768}
-          height={768}
-          quality={90}
-          className="absolute left-0 top-0 h-full w-auto max-w-none object-contain brightness-0 invert opacity-20"
-        />
-      </div>
-      <div className="relative z-10 mx-auto grid max-w-[1280px] items-center gap-8 px-5 sm:px-8 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
+    <section id="about" className="relative isolate overflow-hidden bg-ink py-14 text-white sm:py-16 md:py-20">
+      <Image
+        src="/images/about/earth-outline.webp"
+        alt=""
+        aria-hidden="true"
+        width={768}
+        height={768}
+        className="pointer-events-none absolute right-[-8%] top-[-28%] z-0 h-[390px] w-[390px] object-contain brightness-0 invert opacity-[0.2] sm:h-[500px] sm:w-[500px]"
+      />
+      <Image
+        src="/images/about/earth-outline.webp"
+        alt=""
+        aria-hidden="true"
+        width={768}
+        height={768}
+        className="pointer-events-none absolute -bottom-28 -left-20 z-0 h-56 w-56 object-contain brightness-0 invert opacity-[0.2] sm:-bottom-32 sm:left-[-3%] sm:h-72 sm:w-72"
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-[1280px] items-center gap-9 px-6 sm:px-10 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:px-14">
         <Reveal>
-          <h2 className="font-serif text-4xl text-white sm:text-5xl md:text-6xl">About Us</h2>
-          <p className="mt-5 font-serif text-xl italic text-zinc-200 sm:mt-6 sm:text-2xl">The World Is Yours, We Just Help You Own It.</p>
-          <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-zinc-300">
+          <h2 className="font-serif text-5xl leading-none sm:text-6xl md:text-[72px]">About Us</h2>
+          <p className="mt-2 font-serif text-base font-semibold sm:text-lg">The World Is Yours. We Just Help You Own It.</p>
+          <div className="mt-6 space-y-4 text-[13px] leading-relaxed text-zinc-200 sm:text-sm">
             <p>
               <strong className="text-white">Founded by Tanya Narula,</strong> Digital World By T is a global marketing and PR agency built on the belief that every brand has a story worth telling and a world of possibilities waiting to be explored.
             </p>
@@ -39,14 +36,21 @@ export default function About() {
               We don&apos;t believe in being just another agency. We believe in becoming an extension of your team, where your vision becomes our mission, your challenges become our responsibility, and your growth becomes our achievement.
             </p>
             <p>
-              Because when we say &ldquo;The World is Yours,&rdquo; we mean it. It&apos;s your world. We&apos;re just here to make it bigger.
+              Because when we say “The World Is Yours,” we mean it. It&apos;s your world. We&apos;re just here to make it bigger.
             </p>
           </div>
         </Reveal>
 
-        <Reveal variant="scale" delay={0.15}>
-          <div className="relative aspect-[485/635] w-full max-w-[440px] justify-self-center overflow-hidden md:justify-self-end">
-            <Image src="/images/about/tanya-narula.webp" alt="Tanya Narula, founder of Digital World by T" fill sizes="(min-width: 768px) 440px, 90vw" quality={100} className="object-cover" />
+        <Reveal variant="scale" delay={0.12}>
+          <div className="relative mx-auto aspect-[485/635] w-full max-w-[390px] overflow-hidden md:ml-auto md:mr-0 md:max-w-[440px]">
+            <Image
+              src="/images/about/tanya-narula.webp"
+              alt="Tanya Narula, founder of Digital World by T"
+              fill
+              sizes="(min-width: 768px) 440px, 90vw"
+              quality={100}
+              className="object-cover"
+            />
           </div>
         </Reveal>
       </div>

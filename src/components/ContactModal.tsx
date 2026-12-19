@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { FaXmark } from "react-icons/fa6";
 import { getWhatsAppUrl, site } from "@/lib/site";
 
@@ -15,12 +15,6 @@ export function useContactModal() {
 
 export function ContactProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
-
-  // Open the contact popup automatically 5 seconds after the page loads.
-  useEffect(() => {
-    const t = setTimeout(() => setIsOpen(true), 5000);
-    return () => clearTimeout(t);
-  }, []);
 
   const close = () => {
     setIsOpen(false);

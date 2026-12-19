@@ -37,24 +37,19 @@ export default function Dermatology() {
     <section
       id="dermatology"
       aria-labelledby="dermatology-title"
-      className="bg-[#f4f4f4] py-16 md:py-24"
+      className="bg-[#fafaf7] py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-pink-brand sm:text-sm">
-              Clinic spotlight
-            </p>
             <h2
               id="dermatology-title"
               className="mt-3 font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl"
             >
-              Top Dermatology &amp;{" "}
-              <span className="italic text-pink-brand">Aesthetic Clinic</span>
+              Our Creative <span className="italic text-pink-brand">Team</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-600 sm:text-base">
-              From expert-led education to a glimpse behind the clinic, explore the social content
-              created to inform, engage and build trust.
+              Meet the people, ideas, and creative energy behind the brands we help grow.
             </p>
           </div>
         </Reveal>

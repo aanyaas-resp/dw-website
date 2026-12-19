@@ -7,7 +7,7 @@ export const site = {
   email: "hello@digitalworldbyt.com",
   year: new Date().getFullYear(),
   social: {
-    instagram: "https://instagram.com/",
+    instagram: "https://www.instagram.com/digitalworldbyt/",
     facebook: "https://facebook.com/",
     youtube: "https://youtube.com/",
     linkedin: "https://linkedin.com/",

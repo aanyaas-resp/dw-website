@@ -2,7 +2,7 @@
 
 import { motion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
-import { fadeIn, fadeUp, scaleIn, slideLeft, slideRight } from "@/lib/motion";
+import { ease, fadeIn, fadeUp, scaleIn, slideLeft, slideRight } from "@/lib/motion";
 
 const variants = {
   up: fadeUp,
@@ -31,8 +31,8 @@ export default function Reveal({
       variants={variants[variant]}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -40px 0px" }}
-      transition={{ delay }}
+      viewport={{ once: true, amount: 0.16, margin: "0px 0px -48px 0px" }}
+      transition={{ delay, duration: 0.68, ease }}
     >
       {children}
     </motion.div>

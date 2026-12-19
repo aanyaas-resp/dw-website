@@ -10,6 +10,8 @@ import WhatWeDo from "@/components/sections/WhatWeDo";
 import Awards from "@/components/sections/Awards";
 import Newsletter from "@/components/sections/Newsletter";
 import Footer from "@/components/sections/Footer";
+import Showreel from "@/components/sections/Showreel";
+import EditorialSections from "@/components/sections/EditorialSections";
 
 export default function Home() {
   return (
@@ -17,14 +19,16 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        {/* <Showreel /> */}
         <About />
         <Clients />
-        <Services />
-        <Benefits />
         <OurWork />
+        <Benefits />
+        <Services />
+        <EditorialSections />
+        <Awards />
         <Dermatology />
         <WhatWeDo />
-        <Awards />
         <Newsletter />
       
       </main>

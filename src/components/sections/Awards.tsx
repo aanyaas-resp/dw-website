@@ -1,32 +1,49 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { motion } from "motion/react";
 import Reveal from "../motion/Reveal";
 
-const awards = [
-  { src: "/images/awards/award-1.webp", date: "Press — Jan 03, 2030", title: "Digital World by T partners with a leading brand to launch a new app" },
-  { src: "/images/awards/award-2.webp", date: "Press — Jan 03, 2030", title: "Add title of article here" },
-  { src: "/images/awards/award-3.webp", date: "Awards — Nov 24, 2030", title: "Digital World by T wins Agency of the Year" },
-  { src: "/images/awards/award-4.webp", date: "Press — Jan 03, 2030", title: "Add title of article here" },
+const posts = [
+  { title: "Why Some Hyderabad Business Websites Fail to Generate Leads Even After SEO", image: "/images/awards/award-1.webp" },
+  { title: "The Role of UI/UX in Business Website Growth", image: "/images/awards/award-2.webp" },
+  { title: "Why Mobile-First Website Development Is No Longer Optional", image: "/images/awards/award-3.webp" },
+  { title: "Inside the PR Playbook of Successful Brands", image: "/images/awards/award-4.webp" },
 ];
 
 export default function Awards() {
   return (
-    <section className="bg-white py-16 md:py-24">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <section id="thoughts" className="border-b border-pink-100 bg-white px-6 py-14 text-zinc-900 sm:px-10 sm:py-16">
+      <div className="mx-auto max-w-[1180px]">
         <Reveal>
-          <h2 className="font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl">
-            Awards <span className="italic">&amp; Press</span>
+          <h2 className="text-center font-serif text-4xl leading-tight sm:text-5xl md:text-[58px]">
+            Awards <span className="italic text-pink-brand">&amp; Press</span>
           </h2>
         </Reveal>
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:mt-14 sm:gap-x-8 sm:gap-y-14 md:grid-cols-4">
-          {awards.map((a, i) => (
-            <Reveal key={a.src} variant="scale" delay={i * 0.1}>
-              <article className="group">
-                <div className="relative aspect-[2/3] w-full overflow-hidden bg-zinc-100">
-                  <Image src={a.src} alt={a.title} fill sizes="(min-width: 768px) 25vw, 50vw" quality={100} className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
-                </div>
-                <p className="mt-4 text-xs font-semibold text-zinc-900">{a.date}</p>
-                <h3 className="mt-2 font-serif text-xl leading-snug text-zinc-900 underline decoration-zinc-400 underline-offset-4">{a.title}</h3>
-              </article>
+
+        <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {posts.map((post, index) => (
+            <Reveal key={post.title} delay={index * 0.06} className="h-full">
+              <motion.article whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="h-full overflow-hidden border border-zinc-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-md">
+                <Link href="/services/website-development" className="group block">
+                  <div className="relative aspect-[1.65] w-full overflow-hidden bg-pink-50">
+                    <Image
+                      src={post.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 270px, (min-width: 640px) 40vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-4 sm:p-5">
+                    <p className="text-[11px] font-semibold leading-relaxed text-pink-brand">March 6, 2026</p>
+                    <h3 className="mt-2 min-h-[4.5rem] font-sans text-sm font-semibold leading-[1.45] text-zinc-800 underline decoration-zinc-300 underline-offset-2 sm:text-base">
+                      {post.title}
+                    </h3>
+                  </div>
+                </Link>
+              </motion.article>
             </Reveal>
           ))}
         </div>

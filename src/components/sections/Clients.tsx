@@ -66,9 +66,10 @@ export default function Clients() {
     <section id="clients" className="relative overflow-hidden bg-[#f4f4f4] py-20 md:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
-          <h2 className="text-center font-serif text-4xl uppercase tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
-            Our <span className="italic">Clients</span>
+          <h2 className="text-center font-serif text-4xl tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
+            Serving Brands <span className="italic text-pink-brand">worldwide</span>
           </h2>
+          <p className="mx-auto mt-4 max-w-md text-center text-sm text-zinc-600">Proudly serving brands across the globe. Wherever you are, we bring your vision to life.</p>
         </Reveal>
 
         {/* Mobile / tablet: simple centered wrap */}

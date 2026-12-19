@@ -5,13 +5,14 @@ export type Service = {
   description: string[];
   deliverables: string[];
   process: { step: string; text: string }[];
-  image?: string;
+  image: string;
 };
 
 // Used by the home page service cards, the "What we do" pills and the /services/[slug] pages.
 export const services: Service[] = [
   {
     slug: "brand-identity",
+    image: "/images/services/brand-strategy.webp",
     title: "Brand Identity",
     intro: "A visual identity that is distinct, consistent and ready for every touchpoint.",
     description: [
@@ -27,6 +28,7 @@ export const services: Service[] = [
   },
   {
     slug: "brand-activation",
+    image: "/images/services/influencer-marketing.webp",
     title: "Brand Activation",
     intro: "Campaigns and experiences that move people from awareness to action.",
     description: [
@@ -42,6 +44,7 @@ export const services: Service[] = [
   },
   {
     slug: "website-development",
+    image: "/images/services/website-development.webp",
     title: "Website Development",
     intro: "Fast, search-friendly websites designed to convert visitors into clients.",
     description: [
@@ -57,6 +60,7 @@ export const services: Service[] = [
   },
   {
     slug: "brand-strategy",
+    image: "/images/services/brand-strategy.webp",
     title: "Brand Strategy",
     intro: "A clear positioning and roadmap that gives your brand direction.",
     description: [
@@ -72,6 +76,7 @@ export const services: Service[] = [
   },
   {
     slug: "video-production",
+    image: "/images/services/social-media-marketing.webp",
     title: "Video Production",
     intro: "Short-form and long-form video that tells your story with energy.",
     description: [
@@ -87,6 +92,7 @@ export const services: Service[] = [
   },
   {
     slug: "integrated-marketing",
+    image: "/images/services/digital-marketing.webp",
     title: "Integrated Marketing",
     intro: "One plan that brings social, search, paid and PR together.",
     description: [
@@ -102,6 +108,7 @@ export const services: Service[] = [
   },
   {
     slug: "sustainable-sourcing",
+    image: "/images/services/sustainable-sourcing.webp",
     title: "Sustainable Sourcing",
     intro: "Brand storytelling for responsible sourcing and transparent supply chains.",
     description: [

@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import { FaAward, FaBullseye, FaChartLine, FaUsers } from "react-icons/fa";
 import Reveal from "../motion/Reveal";
 
@@ -35,14 +38,14 @@ export default function Benefits() {
       aria-labelledby="benefits-title"
       className="bg-white py-4 sm:py-6"
     >
-      <div className="mx-1 rounded-[12px] bg-[#17483e] px-4 py-10 sm:mx-3 sm:px-8 sm:py-12 lg:mx-4 lg:px-12 lg:py-14">
+        <div className="mx-1 rounded-[12px] bg-[#652c4d] px-4 py-10 sm:mx-3 sm:px-8 sm:py-12 lg:mx-4 lg:px-12 lg:py-14">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="benefits-title"
               className="font-sans text-2xl font-light leading-tight text-white sm:text-3xl md:text-4xl"
             >
-              <span className="font-serif font-semibold italic text-[#d9e99a]">
+                <span className="font-serif font-semibold italic text-pink-200">
                 Benefits of Choosing
               </span>{" "}
               Digital World by T?
@@ -57,17 +60,17 @@ export default function Benefits() {
         <div className="mx-auto mt-8 grid max-w-[1160px] gap-4 sm:grid-cols-2 sm:gap-6 md:mt-9 md:grid-cols-4">
           {benefits.map((benefit, index) => (
             <Reveal key={benefit.title} variant="scale" delay={index * 0.08}>
-              <article className="h-full min-h-[205px] rounded-[5px] bg-[#396359] p-4 sm:p-5">
-                <div className="flex h-9 items-center text-[30px] text-[#d9e99a]">
+              <motion.article whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="h-full min-h-[205px] rounded-[5px] bg-[#824264] p-4 sm:p-5">
+                <div className="flex h-9 items-center text-[40px] text-pink-200">
                   {benefit.icon}
                 </div>
-                <h3 className="mt-5 font-sans text-[12px] font-medium uppercase leading-[1.25] tracking-wide text-[#d9e99a]">
+                <h3 className="mt-5 font-sans text-[18px] font-medium uppercase leading-[1.25] tracking-wide text-pink-200">
                   {benefit.title}
                 </h3>
-                <p className="mt-3 text-[11px] leading-[1.55] text-white/90 sm:text-xs">
+                <p className="mt-3 text-[21px] leading-[1.99] text-white/90 sm:text-xs">
                   {benefit.description}
                 </p>
-              </article>
+              </motion.article>
             </Reveal>
           ))}
         </div>
