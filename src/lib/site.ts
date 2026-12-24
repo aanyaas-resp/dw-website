@@ -1,16 +1,14 @@
 export const site = {
-  name: "Digital World by T",
-  shortName: "DW by T",
+  name: "Digital World",
+  shortName: "Digital World",
   phone: "+91 88878 13257",
   phoneHref: "+918887813257",
   whatsapp: "918887813257",
-  email: "hello@digitalworldbyt.com",
+  email: "admin@digitalworldbyt.in",
   year: new Date().getFullYear(),
   social: {
     instagram: "https://www.instagram.com/digitalworldbyt/",
-    facebook: "https://facebook.com/",
-    youtube: "https://youtube.com/",
-    linkedin: "https://linkedin.com/",
+    linkedin: "https://www.linkedin.com/in/tanya-narula-972a64211/",
   },
 };
 

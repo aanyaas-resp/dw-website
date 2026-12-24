@@ -37,7 +37,7 @@ export default function Dermatology() {
     <section
       id="dermatology"
       aria-labelledby="dermatology-title"
-      className="bg-[#fafaf7] py-16 md:py-24"
+      className="bg-pink-soft py-16 md:py-24"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
@@ -46,20 +46,24 @@ export default function Dermatology() {
               id="dermatology-title"
               className="mt-3 font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl"
             >
-              Our Creative <span className="italic text-pink-brand">Team</span>
+              Our PR That <span className="italic text-pink-brand">Performs</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-600 sm:text-base">
-              Meet the people, ideas, and creative energy behind the brands we help grow.
+              See how our PR and creative work help brands reach and engage their audiences.
             </p>
           </div>
         </Reveal>
 
         <Reveal variant="scale" className="mx-auto mt-8 max-w-[1120px] sm:mt-10">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {clinicVideos.map(({ src, title }) => (
+          <div className="grid grid-cols-2 items-start gap-3 sm:gap-5 lg:grid-cols-3">
+            {clinicVideos.map(({ src, title }, index) => (
               <div
                 key={src}
-                className="rounded-2xl border border-zinc-200/70 bg-white p-2 shadow-[0_8px_30px_rgba(25,25,25,0.04)] sm:p-3"
+                className={`rounded-[22px] border border-zinc-200/70 bg-white p-2 shadow-[0_8px_30px_rgba(25,25,25,0.04)] sm:p-3 ${
+                  index === 2
+                    ? "col-span-2 mx-auto w-full max-w-[170px] sm:max-w-[280px] lg:col-span-1 lg:max-w-none"
+                    : ""
+                }`}
               >
                 <ClinicVideo src={src} title={title} />
               </div>

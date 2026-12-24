@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { FaArrowLeft, FaEnvelope, FaInstagram, FaPhone, FaWhatsapp, FaXmark } from "react-icons/fa6";
+import { FaArrowLeft, FaEnvelope, FaInstagram, FaLinkedinIn, FaPhone, FaWhatsapp } from "react-icons/fa6";
 import { getWhatsAppUrl, site } from "@/lib/site";
 
 const spring = { type: "spring" as const, stiffness: 360, damping: 24 };
@@ -77,16 +77,16 @@ export default function FloatingButtons() {
                     }}
                   >
                     <label htmlFor="quick-contact-name" className="block text-[11px] font-semibold uppercase tracking-wide text-zinc-600">Your name
-                      <input id="quick-contact-name" required name="name" autoComplete="name" placeholder="e.g. Alex Morgan" className="mt-1.5 h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-100" />
+                      <input id="quick-contact-name" required name="name" autoComplete="name" placeholder="e.g. Alex Morgan" className="mt-1.5 h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-brand/15" />
                     </label>
                     <label htmlFor="quick-contact-phone" className="block text-[11px] font-semibold uppercase tracking-wide text-zinc-600">Phone number
-                      <input id="quick-contact-phone" required name="phone" type="tel" autoComplete="tel" placeholder="Your best contact number" className="mt-1.5 h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-100" />
+                      <input id="quick-contact-phone" required name="phone" type="tel" autoComplete="tel" placeholder="Your best contact number" className="mt-1.5 h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-brand/15" />
                     </label>
                     <label htmlFor="quick-contact-email" className="block text-[11px] font-semibold uppercase tracking-wide text-zinc-600">Email address
-                      <input id="quick-contact-email" required name="email" type="email" autoComplete="email" placeholder="you@company.com" className="mt-1.5 h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-100" />
+                      <input id="quick-contact-email" required name="email" type="email" autoComplete="email" placeholder="you@company.com" className="mt-1.5 h-11 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-brand/15" />
                     </label>
                     <label htmlFor="quick-contact-message" className="block text-[11px] font-semibold uppercase tracking-wide text-zinc-600">Project details
-                      <textarea id="quick-contact-message" required name="message" rows={3} placeholder="What would you like to create or grow?" className="mt-1.5 w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-100" />
+                      <textarea id="quick-contact-message" required name="message" rows={3} placeholder="What would you like to create or grow?" className="mt-1.5 w-full resize-none rounded-xl border border-zinc-200 bg-zinc-50 px-3.5 py-3 text-sm font-normal normal-case tracking-normal text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-pink-brand focus:bg-white focus:ring-4 focus:ring-pink-brand/15" />
                     </label>
                     <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={spring} type="submit" className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-pink-brand px-4 text-sm font-semibold text-zinc-900 shadow-[0_8px_22px_rgba(255,101,195,0.3)]">
                       <FaWhatsapp className="text-base" /> Continue in WhatsApp
@@ -148,12 +148,27 @@ export default function FloatingButtons() {
             <FaInstagram className="text-lg" />
             <span className="pointer-events-none absolute right-full mr-3 translate-x-1 whitespace-nowrap rounded-full bg-zinc-900 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg transition-all group-hover:translate-x-0 group-hover:opacity-100">Instagram</span>
           </motion.a>
+
+          <motion.a
+            href={site.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open LinkedIn"
+            whileHover={{ scale: 1.08, rotate: 5 }}
+            whileTap={{ scale: 0.92 }}
+            transition={spring}
+            className="group relative flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0A66C2] text-white shadow-sm sm:h-11 sm:w-11"
+          >
+            <FaLinkedinIn className="text-lg" />
+            <span className="pointer-events-none absolute right-full mr-3 translate-x-1 whitespace-nowrap rounded-full bg-zinc-900 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 shadow-lg transition-all group-hover:translate-x-0 group-hover:opacity-100">LinkedIn</span>
+          </motion.a>
+
         </div>
       </motion.div>
 
       <motion.a
         href={`tel:${site.phoneHref}`}
-        aria-label="Call us"
+        aria-label={`Call ${site.phone}`}
         initial={{ scale: 0, rotate: -35 }}
         animate={{ scale: 1, rotate: 0 }}
         transition={{ ...spring, delay: 0.6 }}

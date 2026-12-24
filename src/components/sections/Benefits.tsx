@@ -38,36 +38,40 @@ export default function Benefits() {
       aria-labelledby="benefits-title"
       className="bg-white py-4 sm:py-6"
     >
-        <div className="mx-1 rounded-[12px] bg-[#652c4d] px-4 py-10 sm:mx-3 sm:px-8 sm:py-12 lg:mx-4 lg:px-12 lg:py-14">
+      <div className="mx-2 rounded-[22px] bg-pink-brand px-4 py-8 sm:mx-4 sm:px-7 sm:py-10 lg:mx-5 lg:px-10 lg:py-12">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
             <h2
               id="benefits-title"
-              className="font-sans text-2xl font-light leading-tight text-white sm:text-3xl md:text-4xl"
+              className="font-sans text-2xl font-light leading-tight text-zinc-900 sm:text-3xl md:text-4xl"
             >
-                <span className="font-serif font-semibold italic text-pink-200">
+              <span className="font-serif font-semibold italic text-zinc-900">
                 Benefits of Choosing
               </span>{" "}
-              Digital World by T?
+              Digital World?
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-white/85 sm:text-sm">
-              Choosing Digital World by T means partnering with a team that understands the
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-zinc-900/80 sm:mt-4">
+              Choosing Digital World means partnering with a team that understands the
               challenges businesses face. Here&apos;s how we help your brand move forward:
             </p>
           </div>
         </Reveal>
 
-        <div className="mx-auto mt-8 grid max-w-[1160px] gap-4 sm:grid-cols-2 sm:gap-6 md:mt-9 md:grid-cols-4">
+        <div className="mx-auto mt-7 grid max-w-[1160px] grid-cols-1 gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {benefits.map((benefit, index) => (
             <Reveal key={benefit.title} variant="scale" delay={index * 0.08}>
-              <motion.article whileHover={{ y: -5 }} transition={{ type: "spring", stiffness: 320, damping: 24 }} className="h-full min-h-[205px] rounded-[5px] bg-[#824264] p-4 sm:p-5">
-                <div className="flex h-9 items-center text-[40px] text-pink-200">
+              <motion.article
+                whileHover={{ y: -3 }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                className="h-full min-h-[205px] rounded-[22px] bg-white p-5 sm:min-h-[220px] sm:p-6"
+              >
+                <div className="flex h-9 items-center text-3xl text-pink-brand sm:text-4xl">
                   {benefit.icon}
                 </div>
-                <h3 className="mt-5 font-sans text-[18px] font-medium uppercase leading-[1.25] tracking-wide text-pink-200">
+                <h3 className="mt-4 font-sans text-base font-semibold uppercase leading-snug tracking-wide text-zinc-900 sm:mt-5 sm:text-lg">
                   {benefit.title}
                 </h3>
-                <p className="mt-3 text-[21px] leading-[1.99] text-white/90 sm:text-xs">
+                <p className="mt-3 text-sm leading-6 text-zinc-700">
                   {benefit.description}
                 </p>
               </motion.article>

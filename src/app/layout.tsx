@@ -27,9 +27,9 @@ const sans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Digital World by T | Digital Marketing & Creative Agency",
+  title: "Digital World | Digital Marketing & Creative Agency",
   description:
-    "Digital World by T blends creativity, strategy and technology to deliver branding, web, SEO and advertising for brands worldwide.",
+    "Digital World blends creativity, strategy and technology to deliver branding, web, SEO and advertising for brands worldwide.",
   icons: { icon: "/logo.png" },
 };
 

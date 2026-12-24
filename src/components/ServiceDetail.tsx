@@ -29,12 +29,12 @@ export default function ServiceDetail({ data, basePath }: { data: Detail; basePa
     <>
       <Header />
       <main>
-        <section className="relative overflow-hidden bg-[#fff8fc] px-5 py-14 sm:px-8 sm:py-16 md:py-20">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 size-72 -translate-y-1/2 rounded-full bg-pink-100/70 blur-3xl" />
+        <section className="relative overflow-hidden bg-pink-soft px-5 py-14 sm:px-8 sm:py-16 md:py-20">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-1/2 size-72 -translate-y-1/2 rounded-full bg-pink-brand/15 blur-3xl" />
           <div className="relative mx-auto grid max-w-[1120px] items-center gap-10 md:grid-cols-[1fr_0.95fr] md:gap-14">
             <Reveal>
               <Link href="/#services" className="text-sm font-medium text-zinc-500 transition-colors hover:text-pink-brand">Back to services</Link>
-              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-pink-brand">Digital World by T service</p>
+              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.2em] text-pink-brand">Digital World service</p>
               <h1 className="mt-3 max-w-2xl font-serif text-5xl leading-[1.04] text-zinc-900 sm:text-6xl md:text-[70px]">
                 {titleLead}{titleLead ? " " : ""}<span className="italic text-pink-brand">{titleAccent}</span>
               </h1>
@@ -44,10 +44,10 @@ export default function ServiceDetail({ data, basePath }: { data: Detail; basePa
               </a>
             </Reveal>
             <Reveal variant="scale" delay={0.12}>
-              <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[28px] border border-pink-100 bg-pink-50 shadow-[0_24px_65px_rgba(25,25,25,0.12)] md:ml-auto">
+              <div className="relative mx-auto aspect-[4/3] w-full max-w-[560px] overflow-hidden rounded-[28px] border border-pink-brand/20 bg-white shadow-[0_24px_65px_rgba(25,25,25,0.12)] md:ml-auto">
                 <Image src={data.image} alt={`${data.title} service`} fill priority sizes="(min-width: 768px) 520px, 100vw" className="object-cover" />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-5 pb-5 pt-14 sm:px-7 sm:pb-7">
-                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-white/80">Digital World by T</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.16em] text-white/80">Digital World</p>
                   <p className="mt-1 font-serif text-2xl text-white sm:text-3xl">{data.title}</p>
                 </div>
               </div>
@@ -75,7 +75,7 @@ export default function ServiceDetail({ data, basePath }: { data: Detail; basePa
           </div>
         </section>
 
-        <section aria-labelledby="service-description-title" className="bg-[#faf7f9] px-5 py-16 sm:px-8 md:py-20">
+        <section aria-labelledby="service-description-title" className="bg-white px-5 py-16 sm:px-8 md:py-20">
           <div className="mx-auto grid max-w-[1120px] gap-7 md:grid-cols-[0.7fr_1.3fr] md:gap-16">
             <Reveal>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">The service</p>

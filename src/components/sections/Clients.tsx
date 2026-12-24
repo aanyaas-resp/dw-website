@@ -4,23 +4,21 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import Reveal from "../motion/Reveal";
 
-type ClientLogo = { name: string; src: string };
+type ClientLogo = { name: string; href: string; src: string };
 
 const logos: ClientLogo[] = [
-  { name: "VIONE", src: "/images/clients/vione.webp" },
-  { name: "Cetaphil", src: "/images/clients/cetaphil.webp" },
-  { name: "Potenza", src: "/images/clients/pontenza.webp" },
-  
-  { name: "Image Clinic", src: "/images/clients/image-clinic.webp" },
-  { name: "Virabyani", src: "/images/clients/virabhyani.webp" },
-  { name: "House of Aesthetics", src: "/images/clients/house-of-aesthetics.webp" },
-  { name: "Odot", src: "/images/clients/odot.webp" },
-  { name: "Zariin", src: "/images/clients/zarin.webp" },
-  { name: "Mini", src: "/images/clients/mini.webp" },
-   { name: "Orriva", src: "/images/clients/orriva.webp" },
-  { name: "Ganga", src: "/images/clients/ganga.webp" },
-  { name: "Imperial Park", src: "/images/clients/imperial-park.webp" },
- 
+  { name: "VIONE", href: "https://www.vione.cc/", src: "/images/clients/vione.webp" },
+  { name: "Cetaphil", href: "https://www.cetaphil.in/", src: "/images/clients/cetaphil.webp" },
+  { name: "Potenza Wellness", href: "https://potenzawellness.co.in/", src: "/images/clients/pontenza.webp" },
+  { name: "Image Clinic", href: "https://www.imageclinicindia.co/", src: "/images/clients/image-clinic.webp" },
+  { name: "Virabyani", href: "https://virabyani.com/", src: "/images/clients/virabhyani.webp" },
+  { name: "House of Aesthetics", href: "https://hoadelhi.in/", src: "/images/clients/house-of-aesthetics.webp" },
+  { name: "Odot", href: "https://weddingcrown.co.in/", src: "/images/clients/odot.webp" },
+  { name: "Zariin", href: "https://zariin.com/", src: "/images/clients/zarin.webp" },
+  { name: "Mini", href: "https://www.mini.in/", src: "/images/clients/mini.webp" },
+  { name: "Orriva", href: "https://orriva.co.in/", src: "/images/clients/orriva.webp" },
+  { name: "Ganga Realty", href: "https://www.gangarealty.com/", src: "/images/clients/ganga.webp" },
+  { name: "Imperial Park", href: "https://www.instagram.com/imperialparksahibabad/", src: "/images/clients/imperial-park.webp" },
 ];
 
 // Desktop row layout: 6, then 4, then 3
@@ -41,20 +39,24 @@ function LogoCell({ logo, index, className }: { logo: ClientLogo; index: number;
       transition={{ delay: (index % 6) * 0.06, duration: 0.5 }}
       className={`flex items-center justify-center p-4 lg:p-6 ${className}`}
     >
-      <div
-        className="
-          relative h-20 w-full grayscale transition-[filter,transform] duration-500 ease-out hover:scale-105 hover:grayscale-0 lg:h-24
-        "
+      <a
+        href={logo.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Visit ${logo.name}`}
+        className="relative flex h-20 w-full items-center justify-center transition-transform duration-300 hover:scale-105 lg:h-24"
       >
-        <Image
-          src={logo.src}
-          alt={`${logo.name} logo`}
-          fill
-          sizes="(min-width: 1024px) 400px, (min-width: 640px) 500px, 600px"
-          quality={100}
-          className="object-contain"
-        />
-      </div>
+        <div className="relative h-full w-full">
+          <Image
+            src={logo.src}
+            alt={`${logo.name} logo`}
+            fill
+            sizes="(min-width: 1024px) 400px, (min-width: 640px) 500px, 600px"
+            quality={100}
+            className="object-contain"
+          />
+        </div>
+      </a>
     </motion.div>
   );
 }
@@ -63,7 +65,7 @@ export default function Clients() {
   let counter = 0;
 
   return (
-    <section id="clients" className="relative overflow-hidden bg-[#f4f4f4] py-20 md:py-28">
+    <section id="clients" className="relative overflow-hidden bg-white py-20 md:py-28">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
           <h2 className="text-center font-serif text-4xl tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">

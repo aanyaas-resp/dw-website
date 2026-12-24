@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return {};
-  return { title: `${service.title} | Digital World by T`, description: service.intro };
+  return { title: `${service.title} | Digital World`, description: service.intro };
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
