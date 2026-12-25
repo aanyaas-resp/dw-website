@@ -7,17 +7,17 @@ import Reveal from "../motion/Reveal";
 type ClientLogo = { name: string; href: string; src: string };
 
 const logos: ClientLogo[] = [
-  { name: "VIONE", href: "https://www.vione.cc/", src: "/images/clients/vione.webp" },
-  { name: "Cetaphil", href: "https://www.cetaphil.in/", src: "/images/clients/cetaphil.webp" },
-  { name: "Potenza Wellness", href: "https://potenzawellness.co.in/", src: "/images/clients/pontenza.webp" },
-  { name: "Image Clinic", href: "https://www.imageclinicindia.co/", src: "/images/clients/image-clinic.webp" },
-  { name: "Virabyani", href: "https://virabyani.com/", src: "/images/clients/virabhyani.webp" },
-  { name: "House of Aesthetics", href: "https://hoadelhi.in/", src: "/images/clients/house-of-aesthetics.webp" },
-  { name: "Odot", href: "https://weddingcrown.co.in/", src: "/images/clients/odot.webp" },
-  { name: "Zariin", href: "https://zariin.com/", src: "/images/clients/zarin.webp" },
-  { name: "Mini", href: "https://www.mini.in/", src: "/images/clients/mini.webp" },
-  { name: "Orriva", href: "https://orriva.co.in/", src: "/images/clients/orriva.webp" },
-  { name: "Ganga Realty", href: "https://www.gangarealty.com/", src: "/images/clients/ganga.webp" },
+  { name: "VIONE", href: "https://www.instagram.com/vioneconvention/", src: "/images/clients/vione.webp" },
+  { name: "Cetaphil", href: "https://www.instagram.com/cetaphil_india/", src: "/images/clients/cetaphil.webp" },
+  { name: "Potenza Wellness", href: "https://www.instagram.com/potenzawellness/", src: "/images/clients/pontenza.webp" },
+  { name: "Image Clinic", href: "https://www.instagram.com/imageclinicindia/", src: "/images/clients/image-clinic.webp" },
+  { name: "Virabyani", href: "https://www.instagram.com/virabyani/", src: "/images/clients/virabhyani.webp" },
+  { name: "House of Aesthetics", href: "https://www.instagram.com/house_of._aesthetics/", src: "/images/clients/house-of-aesthetics.webp" },
+  { name: "Odot", href: "https://www.instagram.com/odotbanquets/", src: "/images/clients/odot.webp" },
+  { name: "Zariin", href: "https://www.instagram.com/zariinjewelry/", src: "/images/clients/zarin.webp" },
+  { name: "Mini", href: "https://www.instagram.com/miniindia_official/", src: "/images/clients/mini.webp" },
+  { name: "Orriva", href: "https://www.instagram.com/orrivabylotus/", src: "/images/clients/orriva.webp" },
+  { name: "Ganga Realty", href: "https://www.instagram.com/gangarealty/", src: "/images/clients/ganga.webp" },
   { name: "Imperial Park", href: "https://www.instagram.com/imperialparksahibabad/", src: "/images/clients/imperial-park.webp" },
 ];
 
