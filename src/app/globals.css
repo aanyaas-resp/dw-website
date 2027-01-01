@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Exact palette sampled from the Digital World reference design. */
+  --color-pink-brand: #ff65c3;
+  --color-pink-soft: #fff0f8;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-mist: #d8d8d8;
+
+  /* Neutrals are remapped onto the reference palette so every grey in the site matches it. */
+  --color-zinc-50: #ffffff;
+  --color-zinc-100: #ffffff;
+  --color-zinc-200: #d8d8d8;
+  --color-zinc-300: #d8d8d8;
+  --color-zinc-400: #959595;
+  --color-zinc-500: #757575;
+  --color-zinc-600: #525252;
+  --color-zinc-700: #3a3a3a;
+  --color-zinc-800: #252525;
+  --color-zinc-900: #000000;
+  --color-zinc-950: #000000;
+
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+/* Lenis smooth scroll: it manages scrolling itself, so native smooth scrolling is turned off. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
