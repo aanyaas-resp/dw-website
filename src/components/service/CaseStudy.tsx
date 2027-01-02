@@ -7,7 +7,7 @@ export default function CaseStudy({ studies }: { studies: Study[] }) {
     <section className="bg-white py-16 md:py-24">
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
-          <p className="text-xs font-bold uppercase tracking-wider text-pink-brand">Selected work</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-pink-ink">Selected work</p>
           <h2 className="mt-3 font-serif text-4xl leading-tight text-zinc-900 sm:text-5xl">
             Case studies
           </h2>
@@ -46,7 +46,7 @@ export default function CaseStudy({ studies }: { studies: Study[] }) {
                 )}
 
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <p className="text-xs font-bold uppercase tracking-wider text-pink-brand">
+                  <p className="text-xs font-bold uppercase tracking-wider text-pink-ink">
                     {study.client}
                   </p>
                   <h3 className="mt-2 font-serif text-2xl leading-tight text-zinc-900">
@@ -57,7 +57,7 @@ export default function CaseStudy({ studies }: { studies: Study[] }) {
                   <ul className="mt-4 space-y-2">
                     {study.highlights.map((highlight) => (
                       <li key={highlight} className="flex gap-2 text-sm text-zinc-700">
-                        <span className="text-pink-brand" aria-hidden="true">•</span>
+                        <span className="text-pink-ink" aria-hidden="true">•</span>
                         {highlight}
                       </li>
                     ))}
@@ -68,7 +68,7 @@ export default function CaseStudy({ studies }: { studies: Study[] }) {
                       href={study.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors hover:text-pink-brand"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors hover:text-pink-ink"
                     >
                       {study.linkLabel ?? "View project"}
                       <span aria-hidden="true">→</span>

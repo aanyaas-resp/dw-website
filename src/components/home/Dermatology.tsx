@@ -46,7 +46,7 @@ export default function Dermatology() {
               id="dermatology-title"
               className="mt-3 font-serif text-4xl text-zinc-900 sm:text-5xl md:text-6xl"
             >
-              Our PR That <span className="italic text-pink-brand">Performs</span>
+              Our PR That <span className="italic text-pink-ink">Performs</span>
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-600 sm:text-base">
               See how our PR and creative work help brands reach and engage their audiences.
@@ -76,7 +76,7 @@ export default function Dermatology() {
             href="/services/integrated-marketing"
             className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-pink-brand px-6 py-3 text-sm font-semibold text-ink transition hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pink-brand"
           >
-            Explore social media marketing
+            Explore integrated marketing
             <span aria-hidden="true">→</span>
           </Link>
         </Reveal>

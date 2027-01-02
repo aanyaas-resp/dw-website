@@ -3,12 +3,23 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 
-// Lime panel with pulsing dots. After a short beat it slides off to the LEFT (right-to-left reveal).
+// Pink panel with pulsing dots. After a short beat it slides off to the LEFT (right-to-left reveal).
 export default function IntroLoader() {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    const t = setTimeout(() => setShow(false), 1100);
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("intro-seen") === "1";
+      sessionStorage.setItem("intro-seen", "1");
+    } catch {
+      // Storage can be blocked (private mode); the intro still plays once.
+    }
+    if (seen) {
+      setShow(false);
+      return;
+    }
+    const t = setTimeout(() => setShow(false), 700);
     return () => clearTimeout(t);
   }, []);
 

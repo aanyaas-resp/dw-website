@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center">
-      <p className="font-serif text-8xl leading-none text-pink-brand sm:text-9xl">404</p>
+      <p className="font-serif text-8xl leading-none text-pink-ink sm:text-9xl">404</p>
       <h1 className="mt-6 font-serif text-3xl text-zinc-900 sm:text-4xl">
         This page could not be found.
       </h1>

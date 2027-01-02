@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaInstagram, FaPinterestP } from "react-icons/fa6";
@@ -75,7 +76,7 @@ export default async function WorkCaseStudyPage({
 
             <div className="mt-8 grid items-center gap-8 md:grid-cols-[1fr_0.9fr] md:gap-14">
               <Reveal>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
                   Case study · {item.category}
                 </p>
                 <h1 className="mt-4 max-w-2xl font-serif text-4xl leading-[1.08] text-zinc-900 sm:text-5xl md:text-6xl">
@@ -103,23 +104,42 @@ export default async function WorkCaseStudyPage({
 
               <Reveal variant="scale" delay={0.1}>
                 <div
-                  className={`relative flex aspect-[4/3] flex-col justify-between overflow-hidden rounded-2xl p-6 sm:rounded-3xl sm:p-10 ${toneClass[item.tone]}`}
+                  className={`relative flex ${item.slug === "isaac-luxe" ? "aspect-video" : "aspect-[4/3]"} flex-col justify-between overflow-hidden rounded-2xl p-6 sm:rounded-3xl sm:p-10 ${toneClass[item.tone]}`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-current/20 sm:h-64 sm:w-64"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-5 -top-5 h-32 w-32 rounded-full border border-current/20 sm:h-44 sm:w-44"
-                  />
-                  <span className="relative text-xs font-semibold uppercase tracking-[0.18em] opacity-70">
+                  {item.image ? (
+                    <>
+                      <Image
+                        src={item.image}
+                        alt=""
+                        fill
+                        quality={90}
+                        sizes="(min-width: 768px) 40vw, 100vw"
+                        className="object-cover"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-12 -top-12 h-48 w-48 rounded-full border border-current/20 sm:h-64 sm:w-64"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -right-5 -top-5 h-32 w-32 rounded-full border border-current/20 sm:h-44 sm:w-44"
+                      />
+                    </>
+                  )}
+                  <span className="relative z-10 text-xs font-semibold uppercase tracking-[0.18em] opacity-70">
                     Client spotlight
                   </span>
-                  <p className="relative break-words font-serif text-5xl leading-none sm:text-6xl md:text-7xl">
+                  <p className="relative z-10 break-words font-serif text-5xl leading-none sm:text-6xl md:text-7xl">
                     {item.name}
                   </p>
-                  <span className="relative max-w-[85%] text-xs font-medium uppercase leading-relaxed tracking-[0.12em] opacity-70 sm:text-sm">
+                  <span className="relative z-10 max-w-[85%] text-xs font-medium uppercase leading-relaxed tracking-[0.12em] opacity-70 sm:text-sm">
                     {item.category}
                   </span>
                 </div>
@@ -132,7 +152,7 @@ export default async function WorkCaseStudyPage({
           <div className="mx-auto max-w-[1120px]">
             <Reveal>
               <div className="mb-9 max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
                   Behind the work
                 </p>
                 <h2 className="mt-3 font-serif text-3xl text-zinc-900 sm:text-4xl">
@@ -145,7 +165,7 @@ export default async function WorkCaseStudyPage({
               {item.challenge && (
                 <Reveal delay={0.08}>
                   <article className="h-full rounded-2xl border border-zinc-200 p-6 sm:p-8">
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-pink-brand">
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-pink-ink">
                       01 · The challenge
                     </span>
                     <p className="mt-5 font-serif text-xl leading-relaxed text-zinc-900 sm:text-2xl">
@@ -160,7 +180,7 @@ export default async function WorkCaseStudyPage({
                     item.challenge ? "" : "md:col-span-2"
                   }`}
                 >
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-pink-brand">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-pink-ink">
                     {item.challenge ? "02" : "01"} · Our approach
                   </span>
                   <p className="mt-5 font-serif text-xl leading-relaxed text-zinc-900 sm:text-2xl">
@@ -201,7 +221,7 @@ export default async function WorkCaseStudyPage({
 
             {item.showcase && (
               <section aria-labelledby="showcase-title" className="mt-12">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
                   See the work
                 </p>
                 <h2
@@ -240,7 +260,7 @@ export default async function WorkCaseStudyPage({
 
             <Reveal delay={0.13}>
               <article className="mt-8 rounded-2xl border border-pink-brand/30 bg-pink-soft p-6 sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
                   The outcome
                 </p>
                 <p className="mt-3 max-w-4xl font-serif text-2xl leading-relaxed text-zinc-900 sm:text-3xl">
@@ -252,7 +272,7 @@ export default async function WorkCaseStudyPage({
             {item.results && (
               <Reveal delay={0.14}>
                 <div className="mt-12">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
                     The impact
                   </p>
                   <h2 className="mt-3 font-serif text-3xl text-zinc-900 sm:text-4xl">
@@ -282,7 +302,7 @@ export default async function WorkCaseStudyPage({
         <section className="bg-pink-soft px-5 py-12 sm:px-8 sm:py-16">
           <div className="mx-auto flex max-w-[1120px] flex-col gap-7 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
                 Your next growth story
               </p>
               <h2 className="mt-2 max-w-xl font-serif text-3xl leading-tight text-zinc-900 sm:text-4xl">

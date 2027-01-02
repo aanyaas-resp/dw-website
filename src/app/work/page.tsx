@@ -19,11 +19,11 @@ export default function WorkPage() {
       <main>
         <section className="bg-pink-soft px-5 py-14 sm:px-8 sm:py-18 md:py-24">
           <div className="mx-auto max-w-[1200px]">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-brand">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-pink-ink">
               Selected work
             </p>
             <h1 className="mt-4 max-w-3xl font-serif text-5xl leading-[1.08] text-zinc-900 sm:text-6xl md:text-7xl">
-              Stories built around <span className="italic text-pink-brand">growth.</span>
+              Stories built around <span className="italic text-pink-ink">growth.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg">
               Explore the strategy, creative work and results behind the brands we partner with.
@@ -57,7 +57,7 @@ export default function WorkPage() {
                   </div>
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pink-brand">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-pink-ink">
                       {item.category}
                     </p>
                     <h2 className="mt-3 font-serif text-2xl leading-tight text-zinc-900">
@@ -66,7 +66,7 @@ export default function WorkPage() {
                     <p className="mt-3 line-clamp-3 flex-1 text-sm leading-6 text-zinc-600">
                       {item.summary}
                     </p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors group-hover:text-pink-brand">
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-colors group-hover:text-pink-ink">
                       Read case study <IoArrowForward aria-hidden="true" size={17} />
                     </span>
                   </div>

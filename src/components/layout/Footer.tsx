@@ -95,7 +95,7 @@ export default function Footer() {
 
             {/* Explore */}
             <nav aria-label="Footer navigation" className="lg:col-span-3">
-              <h3 className="mb-5 text-xs uppercase tracking-[0.2em] text-white/50">Explore</h3>
+              <h3 className="mb-5 text-xs uppercase tracking-[0.2em] text-white/70">Explore</h3>
               <ul className="space-y-3 text-sm">
                 {explore.map((item) => (
                   <li key={item.label}>
@@ -109,7 +109,7 @@ export default function Footer() {
 
             {/* Contact */}
             <div className="lg:col-span-4">
-              <h3 className="mb-5 text-xs uppercase tracking-[0.2em] text-white/50">Contact</h3>
+              <h3 className="mb-5 text-xs uppercase tracking-[0.2em] text-white/70">Contact</h3>
               <ul className="space-y-3 text-sm">
                 <li>
                   <a href={`tel:${site.phoneHref}`} className="text-base text-white/85 transition-colors duration-300 hover:text-white">

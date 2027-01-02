@@ -13,6 +13,7 @@ export type WorkShowcaseEmbed = {
 export type WorkShowcase = {
   slug: string;
   name: string; // brand name shown on the card and page
+  image?: string;
   category: string;
   links: WorkShowcaseLink[];
   headline: string;
@@ -40,6 +41,7 @@ export const workShowcases: WorkShowcase[] = [
   {
     slug: "vione",
     name: "VIONE",
+    image: "/images/ourwork/c5d3c134-5675-455d-babf-8a43850935e7.jpg",
     category: "Luxury hospitality · Weddings & events",
     links: [
       {
@@ -77,11 +79,12 @@ export const workShowcases: WorkShowcase[] = [
       "Funnel building, follow-ups, venue visits and booking conversion",
     ],
     tone: "dark",
-    span: "col-span-2 md:col-span-2 md:row-span-2",
+    span: "col-span-2 row-span-3 md:col-span-6 md:row-span-4",
   },
   {
     slug: "cetaphil",
     name: "Cetaphil",
+    image: "/images/ourwork/202cb4ce832ecb202c89cd789ee1906e.jpg",
     category: "Skincare · PR & influencer marketing",
     links: [
       { label: "Pinterest", url: "https://pin.it/4lXlAKbPY", kind: "pinterest" },
@@ -128,26 +131,17 @@ export const workShowcases: WorkShowcase[] = [
       "Brand trust and visibility across digital channels",
     ],
     tone: "pink",
-    span: "col-span-1",
+    span: "col-span-2 row-span-3 md:col-span-6 md:row-span-4",
   },
   {
     slug: "oradina",
     name: "Oradina",
+    image: "/images/ourwork/ordina.png",
     category: "Fine jewellery · Social media",
     links: [
       { label: "Official website", url: "https://oradina.com/", kind: "website" },
       { label: "Instagram", url: "https://www.instagram.com/oradina/", kind: "instagram" },
     ],
-    showcase: {
-      title: "Explore Oradina's website",
-      embeds: [
-        {
-          title: "Oradina official website",
-          src: "https://oradina.com/",
-          layout: "wide",
-        },
-      ],
-    },
     headline: "A digital presence as considered as the jewellery",
     summary:
       "We built a premium digital presence for this New York fine jewellery brand, reflecting the craftsmanship and elegance of its timeless solid-gold pieces.",
@@ -165,11 +159,12 @@ export const workShowcases: WorkShowcase[] = [
       "Audience engagement",
     ],
     tone: "soft",
-    span: "col-span-1",
+    span: "col-span-2 md:col-span-12 md:row-span-2",
   },
   {
     slug: "isaac-luxe",
     name: "Isaac Luxe",
+    image: "/images/ourwork/isaac-luxe-campaign.png",
     category: "Performance marketing · Lead generation",
     links: [
       { label: "Instagram", url: "https://www.instagram.com/isaacluxe/", kind: "instagram" },
@@ -197,11 +192,12 @@ export const workShowcases: WorkShowcase[] = [
     ],
     note: "Lead volumes are estimates, calculated from total spend and the reported cost per lead.",
     tone: "mist",
-    span: "col-span-1",
+    span: "col-span-1 md:col-span-4 md:row-span-2",
   },
   {
     slug: "orriva",
     name: "Orriva",
+    image: "/images/ourwork/STICKER_DESIGN_png_2.png",
     category: "Luxury celebrations · Branding & performance",
     links: [
       {
@@ -239,7 +235,7 @@ export const workShowcases: WorkShowcase[] = [
       "Marketing funnel and conversion strategy",
     ],
     tone: "dark",
-    span: "col-span-1",
+    span: "col-span-1 md:col-span-4 md:col-start-3 md:row-span-2",
   },
   {
     slug: "jasmine-park",
@@ -274,6 +270,7 @@ export const workShowcases: WorkShowcase[] = [
   {
     slug: "potenza-wellness",
     name: "Potenza Wellness",
+    image: "/images/ourwork/pontenza.png",
     category: "Wellness · Influencer & performance marketing",
     links: [
       {
@@ -297,7 +294,7 @@ export const workShowcases: WorkShowcase[] = [
       "Website design and development",
     ],
     tone: "soft",
-    span: "col-span-2 md:col-span-3",
+    span: "col-span-1 md:col-span-4 md:col-start-7 md:row-span-2",
   },
 ];
 

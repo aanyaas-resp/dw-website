@@ -15,13 +15,13 @@ export default function LegalPage({
         <div className="mx-auto max-w-[860px]">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-pink-brand"
+            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-pink-ink"
           >
             <span aria-hidden="true">←</span> Digital World
           </Link>
 
           <header className="mt-14 border-b border-zinc-200 pb-8 sm:mt-20">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-pink-brand">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-pink-ink">
               Legal
             </p>
             <h1 className="mt-3 font-serif text-4xl text-zinc-900 sm:text-5xl">

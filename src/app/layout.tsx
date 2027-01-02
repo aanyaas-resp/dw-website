@@ -26,16 +26,42 @@ const sans = localFont({
   ],
 });
 
+const display = localFont({
+  variable: "--font-bebas",
+  display: "swap",
+  src: [{ path: "../fonts/bebas-neue-latin-400-normal.woff2", style: "normal", weight: "400" }],
+});
+
+const mono = localFont({
+  variable: "--font-jetbrains",
+  display: "swap",
+  src: [{ path: "../fonts/jetbrains-mono-latin-400-normal.woff2", style: "normal", weight: "400" }],
+});
+
+const siteUrl = "https://digitalworldbyt.in";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Digital World | Digital Marketing & Creative Agency",
   description:
     "Digital World blends creativity, strategy and technology to deliver branding, web, SEO and advertising for brands worldwide.",
   icons: { icon: "/logo.png" },
+  openGraph: {
+    title: "Digital World | Digital Marketing & Creative Agency",
+    description:
+      "Digital World blends creativity, strategy and technology to deliver branding, web, SEO and advertising for brands worldwide.",
+    url: siteUrl,
+    siteName: "Digital World",
+    images: [{ url: "/logo.png" }],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: { card: "summary" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} h-full antialiased`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${display.variable} ${mono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white font-sans text-zinc-900">
         <Providers>{children}</Providers>
       </body>

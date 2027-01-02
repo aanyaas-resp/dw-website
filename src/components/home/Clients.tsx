@@ -69,7 +69,7 @@ export default function Clients() {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
         <Reveal>
           <h2 className="text-center font-serif text-4xl tracking-tight text-zinc-900 sm:text-5xl md:text-6xl">
-            Serving Brands <span className="italic text-pink-brand">worldwide</span>
+            Serving Brands <span className="italic text-pink-ink">worldwide</span>
           </h2>
           <p className="mx-auto mt-4 max-w-md text-center text-sm text-zinc-600">We work with brands across India and beyond. Wherever you are, we'll help you bring your idea to life.</p>
         </Reveal>

@@ -4,6 +4,7 @@
   /* Exact palette sampled from the Digital World reference design. */
   --color-pink-brand: #ff65c3;
   --color-pink-soft: #fff0f8;
+  --color-pink-ink: #d1008a; /* pink for text on white/light backgrounds (about 7:1) */
   --color-ink: #000000;
   --color-paper: #ffffff;
   --color-mist: #d8d8d8;
@@ -23,6 +24,16 @@
 
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-display: var(--font-bebas), Impact, "Arial Narrow", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* The custom star cursor replaces the system pointer on fine-pointer devices (same condition as CustomCursor). */
+@media (pointer: fine) {
+  html,
+  html * {
+    cursor: none;
+  }
 }
 
 /* Lenis smooth scroll: it manages scrolling itself, so native smooth scrolling is turned off. */
